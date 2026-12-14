@@ -22,7 +22,7 @@ const sortedProjects = featuredProjects.sort((a, b) => b.data.date.getTime() - a
   </SectionBanner>
 
   <FadeIn>
-    <div class="w-full flex flex-wrap gap-6 items-center justify-center justify-items-center px-2 md:px-">
+    <div class="w-full flex flex-wrap gap-6 items-stretch justify-center justify-items-center px-2 md:px-">
       {sortedProjects.map((project) => (
         <ProjectCard project={project} />
       ))}
