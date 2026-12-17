@@ -46,6 +46,10 @@
   .project-content li {
     @apply text-main-body text-body-color;
   }
+
+  .astro-code {
+    @apply w-full overflow-x-auto rounded-xl border border-card-shadow-color/30 p-5 my-6 shadow-md;
+  }
 }
 
 ::selection {
