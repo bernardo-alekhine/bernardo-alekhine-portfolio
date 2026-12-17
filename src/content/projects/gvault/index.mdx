@@ -10,15 +10,224 @@ coverImage: "./cover-image.png"
 
 coverImageAlt: "Gvault project logo on tech circuit blurry background."
 
-tags: ["Python", "CLI ", "Criptografia", "Testes Automatizados", "CorelDraw"]
+tags: ["Python", "CLI ", "Criptografia", "Testes Automatizados", "CorelDRAW"]
 
 featured: true
 ---
 import { Image } from 'astro:assets';
-import ProjectImage from "@components/ProjectImage.astro"
-// import CardsMockupImage from "./logo-card-mockup.png";
-// import LogoDrafts from "./logo-drafts.png";
-// import HajimeKashimo from "./hajime-kashimo.jpg";
+import ProjectImage from "@components/ProjectImage.astro";
+import ProjectCode from "@components/ProjectCode.astro";
+import ioEncryptionImage from "./input-and-output-encryption.png";
+import ioDecryptionImage from "./input-and-output-encryption.png";
+import logoDraftsImage from "./logo-drafts.png";
+import finalConceptLogoImage from "./final-concept-logo.png";
+import coverImageEarlyStageDraft from "./cover-image-early-stage-draft.png";
+import aiDraftImage from "./ai-draft.jpg";
+import corelDRAWScreenLogoDraft from "./corel-draw-screen-logo-draft.png";
+import coverImage from "./cover-image.png"
+
+## Contexto e objetivo
+
+Este projeto foi desenvolvido como trabalho final do curso Harvard CS50P — Introduction to Programming with Python. Ao 
+longo do desenvolvimento, foram aplicados conceitos e funcionalidades apresentados durante o curso, como a criação de 
+programas com interface de linha de comando (CLI — Command Line Interface), recursos da linguagem Python e utilização 
+de pacotes e bibliotecas de terceiros.
+
+A proposta era desenvolver uma aplicação que atendesse a uma necessidade prática, com escopo delimitado e possibilidade 
+de utilização pessoal, permitindo também explorar e aprofundar os conhecimentos adquiridos durante o curso.
+
+A partir disso, surgiu a ideia de desenvolver uma ferramenta de criptografia e descriptografia de arquivos baseada em 
+uma senha fornecida pelo usuário, com execução por meio de argumentos de linha de comando. A proposta atendia ao escopo 
+do trabalho final e oferecia uma oportunidade de aplicar os conhecimentos estudados em um projeto com uma finalidade 
+prática.
+
+## Definição do problema
+
+O principal desafio era desenvolver uma ferramenta capaz de criptografar e descriptografar arquivos de maneira segura, 
+utilizando uma senha fornecida pelo usuário. Para isso, seria necessário compreender os mecanismos envolvidos nesse 
+processo e pesquisar bibliotecas externas que disponibilizassem os recursos criptográficos necessários para sua 
+implementação em Python.
+
+Também era necessário definir como o usuário interagiria com o programa. Entre as possibilidades estavam uma interface 
+baseada em argumentos de linha de comando, menus interativos ou outras formas de entrada. A escolha deveria considerar 
+a simplicidade de utilização e a adequação ao propósito da ferramenta.
+
+Outro requisito importante era desenvolver uma suíte de testes que verificasse o comportamento esperado do programa em 
+diferentes situações. Isso envolveria testes unitários e de integração, além da utilização de ferramentas de análise de 
+cobertura para avaliar a abrangência dos testes em relação às instruções de código.
+
+Por fim, também era necessário definir um nome simples e apropriado para a ferramenta, considerando sua finalidade e os 
+padrões de nomenclatura comuns no ecossistema de software.
+
+## Concepção
+
+Criptografia e segurança de dados estão relacionados à proteção de informações que possuem algum valor. Essa associação 
+levou à ideia de representar os arquivos como objetos valiosos que precisam ser protegidos, utilizando a imagem de um 
+cofre como metáfora para o mecanismo de segurança.
+
+Com inspiração na temática e em elementos do jogo Red Dead Redemption 2, surgiu o nome Gold Vault (Cofre de Ouro). O 
+ouro representa os arquivos e dados que possuem valor para o usuário, enquanto o cofre representa a criptografia e a 
+proteção aplicada a essas informações.
+
+Posteriormente, o nome foi adaptado para gvault, utilizado como identificação da ferramenta e em sua execução pela 
+linha de comando. A forma abreviada mantém a referência ao nome original e proporciona uma identificação simples e 
+compatível com o estilo de nomenclatura frequentemente encontrado em ferramentas de software.
+
+## Desenvolvimento
+
+### Organização do projeto
+
+O projeto foi organizado em três pacotes principais, cada um responsável por uma parte do funcionamento da aplicação:
+
+- **`crypto`**: concentra as operações de criptografia e descriptografia, incluindo o processamento dos arquivos e dos 
+caminhos e diretórios fornecidos.
+
+-	**`error_handling`**: centraliza os mecanismos de tratamento de erros, incluindo exceções personalizadas e mensagens 
+utilizadas para apresentar falhas durante a execução do programa.
+-	**`parser`**: realiza a análise e a validação dos argumentos fornecidos pelo usuário, identificando a operação 
+solicitada e direcionando a execução para o processamento correspondente, como criptografia ou descriptografia.
+
+O ponto de entrada (entry point) da aplicação está localizado no arquivo `cli.py`, responsável por iniciar o programa e 
+utilizar as interfaces principais dos pacotes parser e crypto para coordenar sua execução.
+
+### Arquitetura
+
+A arquitetura combina diferentes paradigmas de programação, utilizando programação orientada a objetos em partes que 
+envolvem maior quantidade de operações, dependência de estado ou necessidade de encapsular determinadas 
+responsabilidades e interfaces.
+
+Em algumas dessas partes, também foram utilizadas classes e métodos de fábrica (Factory Methods ou padrões de Factory) 
+para centralizar a criação e inicialização de objetos. Essa abordagem busca organizar o processo de instanciação e 
+oferecer pontos de acesso mais controlados à criação desses objetos.
+
+Já a programação procedural e funcional foi empregada em módulos auxiliares e utilitários cujas operações não dependem 
+significativamente de estado. Nesses casos, funções e procedimentos mais simples atendem às necessidades sem introduzir 
+estruturas adicionais.
+
+A combinação desses paradigmas foi uma escolha de organização do código, buscando adequar a estrutura e a complexidade 
+de cada componente às suas respectivas responsabilidades, mantendo a comunicação entre os módulos e a manutenção do 
+projeto mais organizadas.
+
+### Implementação da criptografia
+
+A implementação dos mecanismos criptográficos utiliza a biblioteca externa `cryptography`. Para permitir que os 
+arquivos sejam criptografados e posteriormente recuperados a partir de uma senha fornecida pelo usuário, o programa 
+utiliza uma função de derivação de chave (Key Derivation Function — KDF).
+
+Essa função transforma a senha em uma chave criptográfica, utilizando um algoritmo de derivação e um salt. O salt é 
+uma sequência de bytes utilizada durante esse processo, que permite que a mesma senha produza chaves derivadas 
+diferentes quando associada a salts distintos. Isso dificulta ataques baseados em tabelas pré-computadas e evita que 
+senhas iguais resultem diretamente nas mesmas chaves derivadas.
+
+O salt é armazenado junto ao conteúdo criptografado para que possa ser recuperado durante a descriptografia. Dessa 
+maneira, quando o usuário fornece novamente a senha, o programa utiliza o salt armazenado para executar a derivação de 
+chave e obter a chave necessária para tentar recuperar o conteúdo original.
+
+Para criptografar os dados do arquivo, é utilizado um algoritmo de cifra que transforma o conteúdo original em dados 
+criptografados, permitindo sua recuperação posterior mediante a utilização da chave correspondente e dos parâmetros 
+necessários. Nesse processo, também é utilizado um vetor de inicialização (Initialization Vector — IV), que participa 
+da operação criptográfica e, conforme o modo de operação utilizado, contribui para evitar que conteúdos iguais produzam 
+resultados criptografados idênticos.
+
+Assim como o salt, o IV é armazenado junto ao conteúdo criptografado, pois é necessário para realizar o processo 
+inverso. Ambos são informações auxiliares da operação criptográfica e não substituem a necessidade de conhecer a senha 
+correta.
+
+Dessa forma, o arquivo criptografado contém, além dos dados transformados pela cifra, as informações necessárias para 
+que o programa possa reconstruir o processo de descriptografia, incluindo o salt e o IV. Ao receber a senha, o programa 
+recupera esses parâmetros, deriva novamente a chave e utiliza os dados armazenados para tentar restaurar o conteúdo 
+original.
+
+### Testes e automação
+
+Para verificar o funcionamento esperado do programa em diferentes situações, foram utilizados testes manuais, testes 
+unitários e testes de integração. Cada abordagem contribui para avaliar aspectos distintos do comportamento da 
+aplicação.
+
+A suíte de testes de integração utiliza arquivos e caminhos temporários para executar o programa em diferentes cenários 
+de uso, incluindo situações esperadas e de exceção. Entre os casos verificados estão o processamento de arquivos, a 
+validação dos resultados da criptografia e o tratamento de situações como a utilização de arquivos inexistentes ou a 
+ocorrência de erros durante a execução.
+
+Já a suíte de testes unitários verifica o comportamento de funções e métodos individualmente, avaliando suas entradas, 
+saídas e processos internos de acordo com os resultados esperados.
+
+Para complementar a análise, foi utilizada a ferramenta `Coverage.py`, que gera relatórios de cobertura dos testes em 
+relação às instruções de código. Esse recurso permite identificar quais partes da implementação foram executadas 
+durante os testes e avaliar a abrangência da suíte de testes.
+
+### Distribuição e instalação
+
+O projeto pode ser instalado por meio do gerenciador de pacotes Python pip, após a clonagem do repositório. A 
+instalação pode ser realizada tanto no ambiente global do Python quanto em um ambiente virtual, conforme a preferência 
+e a configuração do usuário.
+
+### Funcionamento e demonstração
+
+A utilização da ferramenta é baseada nos argumentos passados pelo usuário na linha de comando. A flag `-e` indica a 
+operação de criptografia dos arquivos, enquanto a flag `-d` é utilizada para descriptografá-los.
+
+No Código 1, é apresentado um exemplo de comando utilizado para criptografar uma imagem de uma panacota.
+
+<ProjectCode
+  title="Código 1 — Comando de criptografia de um arquivo utilizando o GVault"
+>
+  ```bash
+  gvault -e .\panacota.jpg -o .\panacota.jpg.enc
+  ```
+</ProjectCode>
+
+{/* <ProjectImage 
+  src=""
+  alt="abc"
+  title="abc" 
+/> */}
+
+Código 1 — Comando de criptografia de um arquivo utilizando o GVault
+gvault -e .\la-fontaine-cake-2484506.jpg -o .\la-fontaine-cake-2484506.jpg.enc
+Após a execução do comando, o programa solicita ao usuário uma senha, que será utilizada no processo de criptografia e posteriormente na descriptografia do arquivo. Após a inserção da senha, o conteúdo original é transformado em dados criptografados, deixando de ser diretamente legível ou utilizável como o arquivo original. A Figura 1 apresenta um exemplo da entrada e do resultado dessa operação.
+Figura 1 — Entrada e saída do processo de criptografia de um arquivo
+Para descriptografar o arquivo, utiliza-se uma estrutura de comando semelhante, alterando a flag para -d e indicando os caminhos do arquivo criptografado e do arquivo de saída, conforme apresentado no Código 2.
+Código 2 — Comando de descriptografia de um arquivo utilizando o GVault
+gvault -d .\la-fontaine-cake-2484506.jpg.enc -o .\la-fontaine-cake-2484506-dec.jpg
+Durante a operação, o programa solicita novamente a senha. Quando a senha fornecida corresponde à utilizada na criptografia daquele arquivo, o processo de descriptografia permite recuperar seu conteúdo original. A Figura 2 apresenta o resultado da recuperação da imagem de panacota utilizada no exemplo anterior.
+Figura 2 — Resultado do processo de descriptografia
+O programa também permite processar múltiplos arquivos em sequência, desde que os argumentos e caminhos sejam informados conforme a sintaxe esperada pela ferramenta.
+Identidade visual
+A identidade visual apresentada nesta seção foi desenvolvida posteriormente à implementação do GVault, exclusivamente para a criação do material visual de apresentação do projeto no meu site de portfólio. A proposta foi criar uma representação visual que remetesse ao nome e à finalidade da ferramenta, explorando elementos associados a cofres, ouro e tecnologia. O desenvolvimento foi realizado no CorelDRAW, ferramenta com a qual eu ainda tinha pouca experiência em comparação ao Affinity, utilizado em projetos anteriores.
+A escolha também teve como objetivo ampliar minha familiaridade com diferentes ferramentas de design, especialmente considerando a presença do CorelDRAW no mercado local de design gráfico e em gráficas.
+Com o nome GVault já definido, a proposta era desenvolver um logotipo que representasse visualmente o programa e sua associação com segurança e proteção de arquivos. Inicialmente, a ideia era explorar uma estética mais antiga, semelhante à de alguns logotipos da época do Windows XP ou de ferramentas open-source mais antigas. Essa direção foi posteriormente descartada em favor de uma identidade mais contemporânea, mas que ainda preservasse personalidade.
+Conceito e desenvolvimento do logotipo
+A concepção inicial do logotipo partiu da ideia de representar o contorno de um cofre acompanhado de barras de ouro. Ao longo das primeiras experimentações, foram testadas diferentes formas e composições, com a integração gradual de elementos inspirados em circuitos e componentes tecnológicos, reforçando a associação com informática e segurança digital.
+A Figura 3 apresenta algumas das primeiras iterações e rascunhos desenvolvidos durante esse processo.
+Figura 3 — Rascunhos e primeiras iterações do logotipo
+Com o avanço dos testes, a composição foi sendo refinada até chegar a uma estrutura mais próxima da versão final. Foram trabalhados elementos característicos de um cofre, como seu mecanismo central giratório, além do equilíbrio entre os diferentes componentes da marca.
+Também foram realizados testes de tipografia, com ajustes na fonte para complementar o símbolo. Posteriormente, foram definidas as primeiras aplicações de cores e a composição do fundo. A Figura 4 apresenta uma das primeiras versões coloridas do logotipo.
+Figura 4 — Primeira proposta de cores para o logotipo
+Nessa etapa, foram utilizadas cores inicialmente mais discretas, com destaque para os detalhes dourados associados às barras de ouro. A escolha da paleta também buscava referências visuais do universo digital, como cores de destaque frequentemente utilizadas em códigos e interfaces de desenvolvimento.
+Composição da imagem e capa
+Com o conceito do logotipo estabelecido, o próximo objetivo foi desenvolver uma composição visual para utilizá-lo na capa do card do projeto no portfólio.
+Uma das primeiras propostas consistia em posicionar o logotipo no centro da imagem, acompanhado de elementos geométricos, como losangos, e outros detalhes visuais associados a tecnologia e dados. Algumas cores do logotipo também foram ajustadas para proporcionar maior destaque em relação ao fundo. A Figura 5 apresenta essa primeira proposta de composição.
+Figura 5 — Primeira proposta de composição para a imagem de capa
+Essa versão serviu como ponto de partida, mas ainda havia espaço para explorar melhor a textura, a profundidade e a composição dos elementos. Para isso, a imagem foi utilizada como referência em uma solicitação ao Google Gemini, com o objetivo de obter sugestões visuais de aprimoramento. O resultado gerado serviu de inspiração para explorar novas possibilidades de apresentação, conforme mostrado na Figura 6.
+Figura 6 — Referência visual gerada pelo Google Gemini
+A partir dessa referência, a proposta foi adaptada para incorporar uma aparência tridimensional ao logotipo, principalmente por meio das barras de ouro. Também foram explorados efeitos de iluminação, texturas e elementos adicionais, como uma moldura e um fundo com maior contraste.
+A Figura 7 apresenta uma etapa dessa evolução visual, juntamente com a composição trabalhada no CorelDRAW.
+Figura 7 — Desenvolvimento da composição final no CorelDRAW
+Nessa etapa, foram aplicados efeitos de brilho, relevo (emboss) e profundidade para aproximar os elementos de uma aparência tridimensional. O fundo também foi ajustado em relação às cores e aos demais componentes da composição, buscando maior integração visual com o logotipo.
+Arte final
+Por fim, foi desenvolvida uma composição que incorpora as cores características da minha identidade visual, principalmente o ciano e o turquesa, acompanhados de tons azulados e arroxeados.
+O logotipo recebeu os ajustes finais de profundidade, iluminação e brilho, resultando em uma apresentação que reforça a associação do projeto com tecnologia, proteção e segurança digital. A Figura 8 apresenta a arte final desenvolvida para o GVault.
+Figura 8 — Arte final da imagem de capa do GVault
+Limitações e melhorias futuras
+Apesar de atender aos objetivos principais do projeto, algumas limitações e oportunidades de melhoria foram identificadas durante o desenvolvimento e a revisão da implementação.
+Uma delas está relacionada ao tratamento de exceções. O sistema possui mecanismos próprios para lidar com erros previstos durante sua execução, mas não contempla um tratamento específico para todas as situações que podem ocorrer fora do fluxo esperado, como determinadas falhas relacionadas aos recursos do sistema ou exceções menos comuns do próprio Python. Nesses casos, o programa pode encerrar sua execução e apresentar a exceção ao usuário.
+Outra possibilidade de melhoria seria ampliar o retorno fornecido ao usuário durante e após as operações. Atualmente, o feedback sobre o resultado das operações é relativamente simples, podendo ser aprimorado para indicar de maneira mais clara o sucesso da criptografia ou descriptografia, além de fornecer informações adicionais durante o processamento.
+A documentação também poderia ser mais abrangente, principalmente na explicação das decisões relacionadas à implementação da criptografia. Conceitos como salt, IV e a função de derivação de chave poderiam ser apresentados com maior clareza, facilitando a compreensão das escolhas técnicas e do funcionamento interno do programa.
+Na arquitetura, também foram identificadas oportunidades para simplificar algumas implementações. O uso de padrões como Factory para a criação de objetos com pouca complexidade ou necessidade de customização pode introduzir uma camada de abstração desnecessária em determinados casos. Uma revisão dessas decisões poderia tornar a estrutura mais simples sem comprometer sua organização.
+A distribuição e a instalação também poderiam ser aprimoradas, com uma abordagem mais completa e alinhada a práticas de empacotamento e disponibilização de ferramentas Python. A implementação atual, entretanto, reflete o nível de conhecimento e as decisões tomadas durante o desenvolvimento original do projeto.
+Também existem possibilidades de evolução na própria interface de utilização. O GVault foi desenvolvido para funcionar por meio de argumentos de linha de comando, sem um menu interativo elaborado ou uma interface gráfica. Essa escolha atende à proposta original da ferramenta, mas outras formas de interação poderiam ser exploradas em versões futuras, caso houvesse necessidade de atender a diferentes perfis de usuários.
+Por fim, a busca por atingir 100% de cobertura de instruções no relatório do Coverage.py deve ser considerada dentro de suas limitações. Embora seja uma métrica útil para identificar quais partes do código foram executadas durante os testes, ela não representa, isoladamente, a qualidade ou a abrangência da suíte de testes. Uma avaliação mais completa também deve considerar a variedade dos cenários testados, os casos de erro e a capacidade dos testes de identificar comportamentos incorretos.
 
 
 ## Introdução
