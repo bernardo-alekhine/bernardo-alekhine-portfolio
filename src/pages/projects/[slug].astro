@@ -41,7 +41,7 @@ const formattedDate: string = project.data.date.toLocaleDateString(locale, {
     </div>
 
     {project.data.links && project.data.links.length > 0 && (
-      <div class="text-left flex h-auto flex-row gap-3">
+      <div class="text-left flex h-auto flex-row flex-wrap gap-3 py-1">
         {project.data.links.map((link) => (
           <a
             class="w-fit text-md text-brand hover:text-brand-hover"
