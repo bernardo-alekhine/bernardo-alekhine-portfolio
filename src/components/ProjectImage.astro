@@ -15,7 +15,7 @@ const { src, alt, title, caption, class: className } = Astro.props;
 
 <figure class="flex flex-col gap-2">
   {title && <p class="text-main-body text-body-color font-medium w-full text-center">{title}</p>}
-  <Image src={src} alt={alt} class=`w-full max-w-none border-2 border-card-shadow-color/30 ${className}}` />
+  <Image src={src} alt={alt} class=`w-full border-2 border-card-shadow-color/30 ${className}` />
   {caption && (
     <figcaption class="text-body-color w-full text-center">
       <p class="text-sm">{caption}</p>
