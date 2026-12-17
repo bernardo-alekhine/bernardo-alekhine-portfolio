@@ -8,7 +8,7 @@ date: 2025-03-20
 
 coverImage: "./cover-image.png"
 
-coverImageAlt: "Gvault project logo on tech circuit blurry background."
+coverImageAlt: "gvault project logo on tech circuit blurry background."
 
 tags: ["Python", "CLI ", "Criptografia", "Testes Automatizados", "CorelDRAW"]
 
@@ -18,7 +18,7 @@ import { Image } from 'astro:assets';
 import ProjectImage from "@components/ProjectImage.astro";
 import ProjectCode from "@components/ProjectCode.astro";
 import ioEncryptionImage from "./input-and-output-encryption.png";
-import ioDecryptionImage from "./input-and-output-encryption.png";
+import ioDecryptionImage from "./input-and-output-decryption.png";
 import logoDraftsImage from "./logo-drafts.png";
 import finalConceptLogoImage from "./final-concept-logo.png";
 import coverImageEarlyStageDraft from "./cover-image-early-stage-draft.png";
@@ -173,134 +173,194 @@ No Código 1, é apresentado um exemplo de comando utilizado para criptografar u
   title="Código 1 — Comando de criptografia de um arquivo utilizando o GVault"
 >
   ```bash
-  gvault -e .\panacota.jpg -o .\panacota.jpg.enc
+  gvault -e ./panacota.jpg -o ./panacota.jpg.enc
   ```
 </ProjectCode>
 
-{/* <ProjectImage 
-  src=""
-  alt="abc"
-  title="abc" 
-/> */}
+Após a execução do comando, o programa solicita ao usuário uma senha, que será utilizada no processo de criptografia e 
+posteriormente na descriptografia do arquivo. Após a inserção da senha, o conteúdo original é transformado em dados 
+criptografados, deixando de ser diretamente legível ou utilizável como o arquivo original. A Figura 1 apresenta um 
+exemplo da entrada e do resultado dessa operação.
 
-Código 1 — Comando de criptografia de um arquivo utilizando o GVault
-gvault -e .\la-fontaine-cake-2484506.jpg -o .\la-fontaine-cake-2484506.jpg.enc
-Após a execução do comando, o programa solicita ao usuário uma senha, que será utilizada no processo de criptografia e posteriormente na descriptografia do arquivo. Após a inserção da senha, o conteúdo original é transformado em dados criptografados, deixando de ser diretamente legível ou utilizável como o arquivo original. A Figura 1 apresenta um exemplo da entrada e do resultado dessa operação.
-Figura 1 — Entrada e saída do processo de criptografia de um arquivo
-Para descriptografar o arquivo, utiliza-se uma estrutura de comando semelhante, alterando a flag para -d e indicando os caminhos do arquivo criptografado e do arquivo de saída, conforme apresentado no Código 2.
-Código 2 — Comando de descriptografia de um arquivo utilizando o GVault
-gvault -d .\la-fontaine-cake-2484506.jpg.enc -o .\la-fontaine-cake-2484506-dec.jpg
-Durante a operação, o programa solicita novamente a senha. Quando a senha fornecida corresponde à utilizada na criptografia daquele arquivo, o processo de descriptografia permite recuperar seu conteúdo original. A Figura 2 apresenta o resultado da recuperação da imagem de panacota utilizada no exemplo anterior.
-Figura 2 — Resultado do processo de descriptografia
-O programa também permite processar múltiplos arquivos em sequência, desde que os argumentos e caminhos sejam informados conforme a sintaxe esperada pela ferramenta.
-Identidade visual
-A identidade visual apresentada nesta seção foi desenvolvida posteriormente à implementação do GVault, exclusivamente para a criação do material visual de apresentação do projeto no meu site de portfólio. A proposta foi criar uma representação visual que remetesse ao nome e à finalidade da ferramenta, explorando elementos associados a cofres, ouro e tecnologia. O desenvolvimento foi realizado no CorelDRAW, ferramenta com a qual eu ainda tinha pouca experiência em comparação ao Affinity, utilizado em projetos anteriores.
-A escolha também teve como objetivo ampliar minha familiaridade com diferentes ferramentas de design, especialmente considerando a presença do CorelDRAW no mercado local de design gráfico e em gráficas.
-Com o nome GVault já definido, a proposta era desenvolver um logotipo que representasse visualmente o programa e sua associação com segurança e proteção de arquivos. Inicialmente, a ideia era explorar uma estética mais antiga, semelhante à de alguns logotipos da época do Windows XP ou de ferramentas open-source mais antigas. Essa direção foi posteriormente descartada em favor de uma identidade mais contemporânea, mas que ainda preservasse personalidade.
-Conceito e desenvolvimento do logotipo
-A concepção inicial do logotipo partiu da ideia de representar o contorno de um cofre acompanhado de barras de ouro. Ao longo das primeiras experimentações, foram testadas diferentes formas e composições, com a integração gradual de elementos inspirados em circuitos e componentes tecnológicos, reforçando a associação com informática e segurança digital.
-A Figura 3 apresenta algumas das primeiras iterações e rascunhos desenvolvidos durante esse processo.
-Figura 3 — Rascunhos e primeiras iterações do logotipo
-Com o avanço dos testes, a composição foi sendo refinada até chegar a uma estrutura mais próxima da versão final. Foram trabalhados elementos característicos de um cofre, como seu mecanismo central giratório, além do equilíbrio entre os diferentes componentes da marca.
-Também foram realizados testes de tipografia, com ajustes na fonte para complementar o símbolo. Posteriormente, foram definidas as primeiras aplicações de cores e a composição do fundo. A Figura 4 apresenta uma das primeiras versões coloridas do logotipo.
-Figura 4 — Primeira proposta de cores para o logotipo
-Nessa etapa, foram utilizadas cores inicialmente mais discretas, com destaque para os detalhes dourados associados às barras de ouro. A escolha da paleta também buscava referências visuais do universo digital, como cores de destaque frequentemente utilizadas em códigos e interfaces de desenvolvimento.
-Composição da imagem e capa
-Com o conceito do logotipo estabelecido, o próximo objetivo foi desenvolver uma composição visual para utilizá-lo na capa do card do projeto no portfólio.
-Uma das primeiras propostas consistia em posicionar o logotipo no centro da imagem, acompanhado de elementos geométricos, como losangos, e outros detalhes visuais associados a tecnologia e dados. Algumas cores do logotipo também foram ajustadas para proporcionar maior destaque em relação ao fundo. A Figura 5 apresenta essa primeira proposta de composição.
-Figura 5 — Primeira proposta de composição para a imagem de capa
-Essa versão serviu como ponto de partida, mas ainda havia espaço para explorar melhor a textura, a profundidade e a composição dos elementos. Para isso, a imagem foi utilizada como referência em uma solicitação ao Google Gemini, com o objetivo de obter sugestões visuais de aprimoramento. O resultado gerado serviu de inspiração para explorar novas possibilidades de apresentação, conforme mostrado na Figura 6.
-Figura 6 — Referência visual gerada pelo Google Gemini
-A partir dessa referência, a proposta foi adaptada para incorporar uma aparência tridimensional ao logotipo, principalmente por meio das barras de ouro. Também foram explorados efeitos de iluminação, texturas e elementos adicionais, como uma moldura e um fundo com maior contraste.
-A Figura 7 apresenta uma etapa dessa evolução visual, juntamente com a composição trabalhada no CorelDRAW.
-Figura 7 — Desenvolvimento da composição final no CorelDRAW
-Nessa etapa, foram aplicados efeitos de brilho, relevo (emboss) e profundidade para aproximar os elementos de uma aparência tridimensional. O fundo também foi ajustado em relação às cores e aos demais componentes da composição, buscando maior integração visual com o logotipo.
-Arte final
-Por fim, foi desenvolvida uma composição que incorpora as cores características da minha identidade visual, principalmente o ciano e o turquesa, acompanhados de tons azulados e arroxeados.
-O logotipo recebeu os ajustes finais de profundidade, iluminação e brilho, resultando em uma apresentação que reforça a associação do projeto com tecnologia, proteção e segurança digital. A Figura 8 apresenta a arte final desenvolvida para o GVault.
-Figura 8 — Arte final da imagem de capa do GVault
-Limitações e melhorias futuras
-Apesar de atender aos objetivos principais do projeto, algumas limitações e oportunidades de melhoria foram identificadas durante o desenvolvimento e a revisão da implementação.
-Uma delas está relacionada ao tratamento de exceções. O sistema possui mecanismos próprios para lidar com erros previstos durante sua execução, mas não contempla um tratamento específico para todas as situações que podem ocorrer fora do fluxo esperado, como determinadas falhas relacionadas aos recursos do sistema ou exceções menos comuns do próprio Python. Nesses casos, o programa pode encerrar sua execução e apresentar a exceção ao usuário.
-Outra possibilidade de melhoria seria ampliar o retorno fornecido ao usuário durante e após as operações. Atualmente, o feedback sobre o resultado das operações é relativamente simples, podendo ser aprimorado para indicar de maneira mais clara o sucesso da criptografia ou descriptografia, além de fornecer informações adicionais durante o processamento.
-A documentação também poderia ser mais abrangente, principalmente na explicação das decisões relacionadas à implementação da criptografia. Conceitos como salt, IV e a função de derivação de chave poderiam ser apresentados com maior clareza, facilitando a compreensão das escolhas técnicas e do funcionamento interno do programa.
-Na arquitetura, também foram identificadas oportunidades para simplificar algumas implementações. O uso de padrões como Factory para a criação de objetos com pouca complexidade ou necessidade de customização pode introduzir uma camada de abstração desnecessária em determinados casos. Uma revisão dessas decisões poderia tornar a estrutura mais simples sem comprometer sua organização.
-A distribuição e a instalação também poderiam ser aprimoradas, com uma abordagem mais completa e alinhada a práticas de empacotamento e disponibilização de ferramentas Python. A implementação atual, entretanto, reflete o nível de conhecimento e as decisões tomadas durante o desenvolvimento original do projeto.
-Também existem possibilidades de evolução na própria interface de utilização. O GVault foi desenvolvido para funcionar por meio de argumentos de linha de comando, sem um menu interativo elaborado ou uma interface gráfica. Essa escolha atende à proposta original da ferramenta, mas outras formas de interação poderiam ser exploradas em versões futuras, caso houvesse necessidade de atender a diferentes perfis de usuários.
-Por fim, a busca por atingir 100% de cobertura de instruções no relatório do Coverage.py deve ser considerada dentro de suas limitações. Embora seja uma métrica útil para identificar quais partes do código foram executadas durante os testes, ela não representa, isoladamente, a qualidade ou a abrangência da suíte de testes. Uma avaliação mais completa também deve considerar a variedade dos cenários testados, os casos de erro e a capacidade dos testes de identificar comportamentos incorretos.
+<ProjectImage 
+  src={ioEncryptionImage}
+  alt="Captura de tela da interface do Visual Studio Code com uma foto de uma panacota na esquerda e o conteúdo do
+  arquivo criptografado na direita após criptografar o conteúdo do arquivo."
+  title="Figura 1 — Entrada e saída do processo de criptografia de um arquivo"
+/>
 
+Para descriptografar o arquivo, utiliza-se uma estrutura de comando semelhante, alterando a flag para `-d` e indicando 
+os caminhos do arquivo criptografado e do arquivo de saída, conforme apresentado no Código 2.
 
-## Introdução
-
-Ao desenvolver a minha própria identidade visual, o desafio foi criar um logotipo que representasse o meu nome sem se
-limitar a um monograma de iniciais genérico. Além de ser reconhecível, ele deveria estabelecer uma relação entre duas
-áreas presentes no meu trabalho: tecnologia e design. O logotipo também deveria direcionar a identidade visual do meu
-site de portfólio, servindo como referência para a construção de uma paleta de cores própria e para elementos gráficos
-personalizados. Além disso, sua estrutura deveria permitir aplicações em redes sociais e peças de mídia digital.
-
-## O problema
-
-Era necessário desenvolver uma marca que retratasse a minha área de atuação profissional e combinasse tecnologia e
-design em uma composição visual única e moderna. Além disso, o logotipo precisaria se adaptar ao ambiente em que fosse
-utilizado, mantendo bom contraste tanto sobre fundos claros quanto escuros.
-
-## Concepção
-
-Uma das principais inspirações para a cor de destaque do logotipo foi a paleta de cores do personagem Hajime Kashimo, do
-anime Jujutsu Kaisen. O personagem tem cabelos e olhos na cor turquesa, que refletem os seus poderes de manipulação de
-eletricidade. Na identidade visual, o turquesa também reforça conceitos relacionados à tecnologia, ao universo digital
-e à inovação.
-
-{/* <ProjectImage 
-  src={HajimeKashimo}
-  alt="Hajie Kashimo, personagem do anime Jujutsu Kaisen."
-  caption="Hajime Kashimo — Jujutsu Kaisen © Gege Akutami / Shueisha"
-/> */}
-
-A solução adotada foi um logotipo baseado em um monograma com as iniciais do meu nome. O traçado das iniciais em
-turquesa representa a tecnologia, enquanto os quadrados azuis posicionados nos vértices representam o design, fazendo
-referência aos nós de vetores presentes em programas de design gráfico. O azul-real também aumenta o contraste do
-monograma em temas claros, nos quais o turquesa isolado teria pouco destaque. O monograma é incorporado ao logotipo
-junto ao meu nome e à área de atuação, representados por uma tipografia de estética minimalista e moderna.
-
-## Construção
-
-Após a definição da cor de destaque, o objetivo foi criar um símbolo único que unisse a minha área de atuação
-profissional ao meu nome utilizando o Affinity. Uma das versões iniciais consistia em uma linha simples com nós de
-vetores posicionada acima do meu nome. No entanto, apenas uma linha com nós não representaria suficientemente a união
-entre tecnologia e design. Testei diferentes fontes para o meu nome e, em determinado momento, cheguei a uma que
-funcionava bem por conta própria. Essa fonte serviu de base para elaborar o monograma a partir das iniciais do meu nome.
-
-{/* <ProjectImage 
-  src={LogoDrafts}
-  alt="Iterações e conceitos iniciais do logotipo Bernardo Alekhine."
-  title="Processo de Desenvolvimento do Logotipo"
-/> */}
-
-Após novas iterações e testes com diferentes posições dos nós, o monograma chegou a uma estrutura próxima da versão
-definitiva, como demonstrado no processo de desenvolvimento acima.
-
-## Versão Final
-
-A versão final do logotipo foi estruturada com o monograma centralizado acima do nome Bernardo Alekhine, com pequenos
-ajustes em relação à espessura e ao comprimento do seu traçado. A composição é complementada pela tagline
-“Tecnologia & Design”, que reforça minhas áreas de atuação profissional. A aplicação do logotipo em fundos claros e
-escuros está ilustrada no mockup abaixo:
-
-{/* <ProjectImage 
-  src={CardsMockupImage}
-  alt="Mockup de cards com o logotipo Bernardo Alekhine."
-  title="Mockup do Logotipo Bernardo Alekhine"
-/> */}
-
-O monograma sintetiza as áreas de tecnologia e design tanto como parte do logotipo completo quanto de forma
-independente, permitindo aplicações no site de portfólio, em redes sociais e em mídias digitais e impressas. O projeto
-também permitiu que eu aprofundasse meus conhecimentos em design gráfico com o Affinity, especialmente na criação de
-marcas e sistemas de identidade visual.
-
-```js
-let x = 10;
-if (x > 5) {
-  console.log("Aligned!");
-}
+<ProjectCode
+  title="Código 2 — Comando de descriptografia de um arquivo utilizando o gvault"
+>
+```bash
+gvault -d ./panacota.jpg.enc -o ./panacota-dec.jpg
 ```
+</ProjectCode>
+
+Durante a operação, o programa solicita novamente a senha. Quando a senha fornecida corresponde à utilizada na 
+criptografia daquele arquivo, o processo de descriptografia permite recuperar seu conteúdo original. A Figura 2 
+apresenta o resultado da recuperação da imagem de panacota utilizada no exemplo anterior.
+
+<ProjectImage 
+  src={ioDecryptionImage}
+  alt="Captura de tela da interface do Visual Studio Code com o conteúdo do arquivo criptografado na esquerda e a foto 
+  de uma panacota na direita após descriptografar o conteúdo do arquivo."
+  title="Figura 2 — Resultado do processo de descriptografia"
+/>
+
+O programa também permite processar múltiplos arquivos em sequência, desde que os argumentos e caminhos sejam 
+informados conforme a sintaxe esperada pela ferramenta.
+
+## Identidade visual
+
+A identidade visual apresentada nesta seção foi desenvolvida posteriormente à implementação do GVault, exclusivamente 
+para a criação do material visual de apresentação do projeto no meu site de portfólio. A proposta foi criar uma 
+representação visual que remetesse ao nome e à finalidade da ferramenta, explorando elementos associados a cofres, 
+ouro e tecnologia. O desenvolvimento foi realizado no CorelDRAW, ferramenta com a qual eu ainda tinha pouca experiência 
+em comparação ao Affinity, utilizado em projetos anteriores.
+
+A escolha também teve como objetivo ampliar minha familiaridade com diferentes ferramentas de design, especialmente 
+considerando a presença do CorelDRAW no mercado local de design gráfico e em gráficas.
+
+Com o nome GVault já definido, a proposta era desenvolver um logotipo que representasse visualmente o programa e sua 
+associação com segurança e proteção de arquivos. Inicialmente, a ideia era explorar uma estética mais antiga, 
+semelhante à de alguns logotipos da época do Windows XP ou de ferramentas open-source mais antigas. Essa direção foi 
+posteriormente descartada em favor de uma identidade mais contemporânea, mas que ainda preservasse personalidade.
+
+### Conceito e desenvolvimento do logotipo
+
+A concepção inicial do logotipo partiu da ideia de representar o contorno de um cofre acompanhado de barras de ouro. Ao 
+longo das primeiras experimentações, foram testadas diferentes formas e composições, com a integração gradual de 
+elementos inspirados em circuitos e componentes tecnológicos, reforçando a associação com informática e segurança 
+digital.
+
+A Figura 3 apresenta algumas das primeiras iterações e rascunhos desenvolvidos durante esse processo.
+
+<ProjectImage 
+  src={logoDraftsImage}
+  alt="Rascunhos iniciais do logotipo do GVault, mostrando a evolução do desenho de um cofre em formas mais 
+  rudimentares até sua versão final, com elementos mais detalhados."
+  title="Figura 3 — Rascunhos e primeiras iterações do logotipo"
+/>
+
+Com o avanço dos testes, a composição foi sendo refinada até chegar a uma estrutura mais próxima da versão final. 
+Foram trabalhados elementos característicos de um cofre, como seu mecanismo central giratório, além do equilíbrio entre 
+os diferentes componentes da marca.
+
+Também foram realizados testes de tipografia, com ajustes na fonte para complementar o símbolo. Posteriormente, foram 
+definidas as primeiras aplicações de cores e a composição do fundo. A Figura 4 apresenta uma das primeiras versões 
+coloridas do logotipo.
+
+<ProjectImage
+  src={finalConceptLogoImage}
+  alt="Imagem do logotipo gvault colorido em contraste com um fundo escuro."
+  title="Figura 4 — Primeira proposta de cores para o logotipo"
+  class="max-w-md mx-auto"
+/>
+
+Nessa etapa, foram utilizadas cores inicialmente mais discretas, com destaque para os detalhes dourados associados às 
+barras de ouro. A escolha da paleta também buscava referências visuais do universo digital, como cores de destaque 
+frequentemente utilizadas em códigos e interfaces de desenvolvimento.
+
+### Composição da imagem e capa
+
+Com o conceito do logotipo estabelecido, o próximo objetivo foi desenvolver uma composição visual para utilizá-lo na 
+capa do card do projeto no portfólio.
+
+Uma das primeiras propostas consistia em posicionar o logotipo no centro da imagem, acompanhado de elementos 
+geométricos, como losangos, e outros detalhes visuais associados a tecnologia e dados. Algumas cores do logotipo também 
+foram ajustadas para proporcionar maior destaque em relação ao fundo. A Figura 5 apresenta essa primeira proposta de 
+composição.
+
+<ProjectImage
+  src={coverImageEarlyStageDraft}
+  alt="Aplicação do logotipo colorido gvault em um fundo neutro escuro com losangos azuis espalhados pela imagem."
+  title="Figura 5 — Primeira proposta de composição para a imagem do logotipo"
+/>
+
+Essa versão serviu como ponto de partida, mas ainda havia espaço para explorar melhor a textura, a profundidade e a 
+composição dos elementos. Para isso, a imagem foi utilizada como referência em uma solicitação ao Google Gemini, com o 
+objetivo de obter sugestões visuais de aprimoramento. O resultado gerado serviu de inspiração para explorar novas 
+possibilidades de apresentação, conforme mostrado na Figura 6.
+
+<ProjectImage
+  src={aiDraftImage}
+  alt="Referência visual gerada com o Google Gemini para aprimorar a apresentação do logotipo colorido do gvault, 
+  explorando efeitos tridimensionais, uma moldura e um fundo tecnológico com circuitos, utilizando as cores da 
+  identidade visual da minha marca: turquesa e azul."
+  title="Figura 6 — Referência visual gerada pelo Google Gemini"
+/>
+
+A partir dessa referência, a proposta foi adaptada para incorporar uma aparência tridimensional ao logotipo, 
+principalmente por meio das barras de ouro. Também foram explorados efeitos de iluminação, texturas e elementos 
+adicionais, como uma moldura e um fundo com maior contraste.
+
+A Figura 7 apresenta uma etapa dessa evolução visual, juntamente com a composição trabalhada no CorelDRAW.
+
+<ProjectImage
+  src={corelDRAWScreenLogoDraft}
+  alt="Captura de tela do CorelDRAW mostrando uma adaptação da imagem de capa do projeto, desenvolvida com base nas 
+  referências visuais geradas pelo Gemini."
+  title="Figura 7 — Desenvolvimento da composição final no CorelDRAW"
+/>
+
+Nessa etapa, foram aplicados efeitos de brilho, relevo (emboss) e profundidade para aproximar os elementos de uma 
+aparência tridimensional. O fundo também foi ajustado em relação às cores e aos demais componentes da composição, 
+buscando maior integração visual com o logotipo.
+
+### Arte final
+
+Por fim, foi desenvolvida uma composição que incorpora as cores características da minha identidade visual, 
+principalmente o ciano e o turquesa, acompanhados de tons azulados e arroxeados.
+
+O logotipo recebeu os ajustes finais de profundidade, iluminação e brilho, resultando em uma apresentação que reforça a 
+associação do projeto com tecnologia, proteção e segurança digital. A Figura 8 apresenta a arte final desenvolvida para 
+o GVault.
+
+<ProjectImage
+  src={coverImage}
+  alt="Arte final do logotipo do GVault, com efeitos de brilho e profundidade para criar uma aparência tridimensional, 
+  aplicação das cores da identidade visual e um fundo tecnológico que contrasta com o símbolo."
+  title="Figura 8 — Arte final da imagem de capa do GVault"
+/>
+
+## Limitações e melhorias futuras
+
+Apesar de atender aos objetivos principais do projeto, algumas limitações e oportunidades de melhoria foram 
+identificadas durante o desenvolvimento e a revisão da implementação.
+
+Uma delas está relacionada ao tratamento de exceções. O sistema possui mecanismos próprios para lidar com erros 
+previstos durante sua execução, mas não contempla um tratamento específico para todas as situações que podem ocorrer 
+fora do fluxo esperado, como determinadas falhas relacionadas aos recursos do sistema ou exceções menos comuns do 
+próprio Python. Nesses casos, o programa pode encerrar sua execução e apresentar a exceção ao usuário.
+
+Outra possibilidade de melhoria seria ampliar o retorno fornecido ao usuário durante e após as operações. Atualmente, o 
+feedback sobre o resultado das operações é relativamente simples, podendo ser aprimorado para indicar de maneira mais 
+clara o sucesso da criptografia ou descriptografia, além de fornecer informações adicionais durante o processamento.
+
+A documentação também poderia ser mais abrangente, principalmente na explicação das decisões relacionadas à 
+implementação da criptografia. Conceitos como salt, IV e a função de derivação de chave poderiam ser apresentados com 
+maior clareza, facilitando a compreensão das escolhas técnicas e do funcionamento interno do programa.
+
+Na arquitetura, também foram identificadas oportunidades para simplificar algumas implementações. O uso de padrões como 
+Factory para a criação de objetos com pouca complexidade ou necessidade de customização pode introduzir uma camada de 
+abstração desnecessária em determinados casos. Uma revisão dessas decisões poderia tornar a estrutura mais simples sem 
+comprometer sua organização.
+
+A distribuição e a instalação também poderiam ser aprimoradas, com uma abordagem mais completa e alinhada a práticas de 
+empacotamento e disponibilização de ferramentas Python. A implementação atual, entretanto, reflete o nível de 
+conhecimento e as decisões tomadas durante o desenvolvimento original do projeto.
+
+Também existem possibilidades de evolução na própria interface de utilização. O GVault foi desenvolvido para funcionar 
+por meio de argumentos de linha de comando, sem um menu interativo elaborado ou uma interface gráfica. Essa escolha 
+atende à proposta original da ferramenta, mas outras formas de interação poderiam ser exploradas em versões futuras, 
+caso houvesse necessidade de atender a diferentes perfis de usuários.
+
+Por fim, a busca por atingir 100% de cobertura de instruções no relatório do Coverage.py deve ser considerada dentro de 
+suas limitações. Embora seja uma métrica útil para identificar quais partes do código foram executadas durante os 
+testes, ela não representa, isoladamente, a qualidade ou a abrangência da suíte de testes. Uma avaliação mais completa 
+também deve considerar a variedade dos cenários testados, os casos de erro e a capacidade dos testes de identificar 
+comportamentos incorretos.
