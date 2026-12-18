@@ -85,7 +85,7 @@
   --button-outline-hover: #efeff0;
   --button-text-color: var(--white);
   --footer-bg: #ebebeb;
-  --footer-fg: #858585;
+  --footer-fg: #696969;
 }
 
 /* Dark Mode */
@@ -116,5 +116,5 @@
   --button-outline-hover: #1e1e1e;
   --button-text-color: #1b1a1c;
   --footer-bg: #121212;
-  --footer-fg: #7a7a7a;
+  --footer-fg: #808080;
 }
