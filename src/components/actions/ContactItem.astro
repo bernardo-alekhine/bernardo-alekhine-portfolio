@@ -1,12 +1,15 @@
 ---
 import type { Polymorphic } from "astro/types";
 
-type Props<Tag extends "a" | "button"> = Polymorphic<{ as: Tag; value: string }>;
+type Props<T extends "a" | "button"> = Polymorphic<{
+  as: T;
+  value: string;
+}>;
 
-const { value, as: Tag, ...props } = Astro.props;
+const { value, as: tag, ...props } = Astro.props;
 ---
 
-<Tag
+<tag
   {...props}
   class="px-3 py-3
     w-full flex flex-row gap-2
@@ -17,4 +20,4 @@ const { value, as: Tag, ...props } = Astro.props;
     <slot />
   </div>
   <span class="min-w-0 text-lg">{value}</span>
-</Tag>
+</tag>
