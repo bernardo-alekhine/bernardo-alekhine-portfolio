@@ -9,6 +9,7 @@ const { class: className, ...props } = Astro.props;
 
 <nav
   id="bottom-navbar"
+  aria-label="Primary navigation"
   class:list={["w-full h-17 flex items-center fixed bottom-0 inset-x-0 bg-nav transition-colors pb-2.5", className]}
   {...props}
 >
