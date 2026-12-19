@@ -3,9 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import Section from "@components/Section.astro";
 import LinkButton from "@components/actions/LinkButton.astro";
 import ArrowIcon from "@components/icons/Arrow.astro";
+
+const description =
+  "Página não encontrada. O endereço acessado pode estar incorreto ou o conteúdo não estar " + "mais disponível.";
 ---
 
-<Layout title="Início" class="bg-main">
+<Layout title="Início" description={description} class="bg-main">
   <Section class="justify-center pb-0! my-4 lg:my-0">
     <div class="w-full flex flex-col xl:flex-row xl:justify-between max-w-400 items-center gap-2 lg:py-12 md:px-14 md:pb-5">
       <div class="flex max-w-sm lg:max-w-140 2xl:max-w-162.5 flex-col md:max-w-xl gap-5 justify-center items-center lg:pb-8 order-2 xl:order-1">

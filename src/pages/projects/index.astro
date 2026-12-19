@@ -6,12 +6,14 @@ import FadeIn from "@components/FadeIn.astro";
 import { getCollection } from "astro:content";
 import ProjectCard from "@components/cards/ProjectCard.astro";
 
+const description =
+  "Galeria de projetos nas áreas de desenvolvimento de software, design e tecnologia, " +
+  "reunindo trabalhos e experimentos pessoais.";
 const allProjects = await getCollection("projects");
-
 const sortedProjects = allProjects.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<Layout title="Projetos" class="bg-main">
+<Layout title="Projetos" description={description} class="bg-main">
   <SectionBanner class="bg-section-banner">
     <h1 class="text-heading text-body-color w-full">Portfólio de Design e Desenvolvimento</h1>
     <p class="text-lead text-body-color w-full">
