@@ -16,9 +16,13 @@ import { education } from "../data/profile/education.ts";
 import { experience } from "../data/profile/experience.ts";
 import { skills } from "../data/profile/skills.ts";
 import { certificates } from "../data/profile/certificates.ts";
+
+const description =
+  "Perfil profissional e acadêmico com informações sobre minha trajetória, experiências de trabalho, " +
+  "formação, cursos e certificações.";
 ---
 
-<Layout title="Perfil" class="bg-main">
+<Layout title="Perfil" description={description} class="bg-main">
   <SectionBanner class="bg-section-banner mb-10">
     <h1 class="text-left text-heading text-body-color w-full">Perfil</h1>
     <p class="text-left text-lead text-body-color w-full">

@@ -5,9 +5,13 @@ import FeaturedProjects from "@components/index/FeaturedProjects.astro";
 import Skills from "@components/index/Skills.astro";
 import About from "@components/index/About.astro";
 import Contact from "@components/index/Contact.astro";
+
+const description =
+  "Página inicial do meu portfólio, com projetos em destaque, resumo da minha atuação " +
+  "profissional, habilidades, tecnologias e formas de contato.";
 ---
 
-<Layout title="Início" class="bg-main">
+<Layout title="Início" description={description} class="bg-main">
   <main class="flex-1 flex flex-col">
     <Hero />
   </main>
