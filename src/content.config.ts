@@ -8,6 +8,7 @@ const projectsCollection = defineCollection({
     z.object({
       title: z.string(),
       tagline: z.string(),
+      metaDescription: z.string(),
       date: z.date(),
       coverImage: image(),
       coverImageAlt: z.string(),
