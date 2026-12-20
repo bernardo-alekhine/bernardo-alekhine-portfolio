@@ -55,12 +55,12 @@
   --text-bottom-navbar-anchor--line-height: 1;
 
   /* Caption 14px @ 412px, 30px @ 1440px */
-  --text-caption: clamp(0.75rem, calc(0.7rem + 0.2vw), 0.875rem); /* 12px @ 412px, 14px @ 1440px */
+  --text-caption: clamp(0.75rem, calc(0.7rem + 0.2vw), 0.875rem);
   --text-caption--font-weight: 300;
   --text-caption--line-height: 1.5;
 
-  /* Profile Item Title (Role / Degree / Project Name) */
-  --text-profile-item-title: clamp(1.25rem, calc(1rem + 0.8vw), 1.75rem); /* 20px @ 412px, 28px @ 1440px */
+  /* Profile Item Title (Role / Degree / Project Name) 20px @ 412px, 28px @ 1440px */
+  --text-profile-item-title: clamp(1.25rem, calc(1rem + 0.65vw), 1.75rem);
   --text-profile-item-title--font-weight: 600;
   --text-profile-item-title--line-height: 1.25;
 }
