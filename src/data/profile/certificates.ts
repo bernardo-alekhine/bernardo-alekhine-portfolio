@@ -1,5 +1,29 @@
 export const certificates = [
   {
+    course: "Redes e Computação em Nuvem",
+    university: "Unopar Anhanguera",
+    period: "2026",
+    description: [
+      "Certificação intermediária em redes de computadores e computação em nuvem, abrangendo fundamentos de infraestrutura, conectividade e serviços em nuvem.",
+    ].join(" "),
+  },
+  {
+    course: "Auditoria e Arquitetura Computacionais",
+    university: "Unopar Anhanguera",
+    period: "2026",
+    description: [
+      "Certificação intermediária em arquitetura e organização de computadores, segurança e auditoria de sistemas.",
+    ].join(" "),
+  },
+  {
+    course: "Modelagem e Desenvolvimento Orientado a Objetos",
+    university: "Unopar Anhanguera",
+    period: "2026",
+    description: [
+      "Certificação intermediária em análise e desenvolvimento orientados a objetos, abrangendo modelagem de sistemas e fundamentos de programação orientada a objetos.",
+    ].join(" "),
+  },
+  {
     course: "CS50P - Introdução à Programação com Python",
     university: "Harvard University",
     period: "2024",
