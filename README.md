@@ -26,6 +26,9 @@ to create a site that reflects my hybrid approach: combining structured computat
 
 ```text
 .
+├── 📁 .github/          # GitHub Actions workflows and repository configuration
+├── 📁 .husky/           # Git Hooks
+├── 📁 public/           # Static media, icons, and branding assets
 ├── 📁 src /
 │   ├── 📁 assets/       # Profile media, static images, and visual components
 │   ├── 📁 components/   # Reusable UI components (Container, Buttons, Skill Grids)
@@ -34,7 +37,9 @@ to create a site that reflects my hybrid approach: combining structured computat
 │   ├── 📁 layouts/      # Base HTML page structures
 │   ├── 📁 pages/        # Route pages (Home, About, Projects)
 │   └── 📁 styles/       # Global CSS imports and Tailwind @theme variables
-├── 📁 public/           # Static media, icons, and branding assets
+├── 📄 .gitignore
+├── 📄 .prettierignore
+├── 📄 .prettierrc.mjs
 ├── 📄 astro.config.mjs
 ├── 📄 eslint.config.js
 ├── 📄 LICENSE
@@ -42,4 +47,45 @@ to create a site that reflects my hybrid approach: combining structured computat
 ├── 📄 package.json
 ├── 📄 README.md
 └── 📄 tsconfig.json
+```
+
+## ⚙ Development setup
+
+### 📋 Prerequisites
+
+- Node.js
+- npm
+
+### 📥 Installation
+
+Clone the repository and install its dependencies:
+
+```bash
+git clone https://github.com/bernardo-alekhine/bernardo-alekhine-portfolio
+cd bernardo-alekhine-portfolio
+npm install
+```
+
+### 🚀 Development server
+
+Start the local development server:
+
+```bash
+npm run dev
+```
+
+### 📦 Production build
+
+Generate an optimized production build:
+
+```bash
+npm run build
+```
+
+### 🔍 Preview
+
+Preview the production build locally:
+
+```bash
+npm run preview
 ```
