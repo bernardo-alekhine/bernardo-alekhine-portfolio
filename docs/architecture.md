@@ -1,5 +1,9 @@
 # Project Architecture
 
+This document describes the project's architecture, covering its structure, organization, and interactions between
+components, pages, and layouts. It also outlines the application's operational flow and relevant architectural
+decisions.
+
 ## 1. Application Structure
 
 The project follows a component-based structure, with files organized according to their responsibilities.
