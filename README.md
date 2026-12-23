@@ -94,4 +94,6 @@ npm run preview
 
 ## License
 
-See the [LICENSE](LICENSE) file for details.
+The source code in this repository is licensed under the [MIT License](LICENSE) file for details.
+
+Original visual assets, branding, logos, and portfolio content are excluded from this license and remain protected by their respective copyrights, unless otherwise stated. Third-party materials are subject to their respective licenses.
