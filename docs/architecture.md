@@ -13,12 +13,12 @@ The application source code is contained in [`src/`](../src/), which includes th
 - **components:** Reusable interface elements, including icons, fields, containers, cards, and page sections.
 - **content:** Content used to generate project case-study pages, primarily through MDX files and their associated assets.
 - **data:** TypeScript files containing structured information used throughout the website, such as certificates,
-education, and professional experience.
+  education, and professional experience.
 - **layouts:** Defines the overall HTML structure shared by pages. Currently, the project uses one main layout.
 - **pages:** Contains the website's pages and route definitions. Pages compose layouts and components, while dynamic
-routes are used to generate individual project pages.
+  routes are used to generate individual project pages.
 - **styles:** Contains global typography, color variables, and other styles, including scoped styles, special classes,
-and overrides.
+  and overrides.
 
 Pages act as the main composition layer: they combine the appropriate components and sections and render them within
 the shared layout. Astro handles route generation based on the project's page structure.
@@ -35,13 +35,13 @@ Some components and pages also use JavaScript where interaction or client-side b
 The website uses Astro's file-based routing system. Its pages are organized around the following routes:
 
 - **Home (`/`):** The landing page, featuring an overview of the portfolio, my skills, technologies, and contact
-information.
+  information.
 - **Projects (`/projects`):** Displays the project gallery and acts as the parent route for individual project case
-studies.
+  studies.
 - **Project pages (`/projects/[slug]`):** Dynamically generated pages containing the detailed content of individual
-projects.
+  projects.
 - **Profile (`/profile`):** Presents academic and professional background, including education, experience, and
-certificates.
+  certificates.
 - **404:** Handles requests for routes that do not exist.
 
 The project also loads Astro's `ClientRouter` through the main layout to handle navigation between pages without
@@ -55,9 +55,9 @@ using components and sections according to their purpose.
 Components are organized using a hybrid approach:
 
 - **Type-based organization:** Reusable components are grouped according to their technical role or functionality,
-such as cards, buttons, and icons.
+  such as cards, buttons, and icons.
 - **Feature-based organization:** Components and sections associated with specific website features are grouped
-accordingly, such as profile content and navigation.
+  accordingly, such as profile content and navigation.
 
 This allows common interface elements to be reused while keeping feature-specific content organized around its purpose.
 
