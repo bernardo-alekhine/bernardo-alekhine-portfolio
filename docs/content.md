@@ -86,6 +86,17 @@ Each document contains frontmatter metadata and an MDX body. The frontmatter pro
 | `featured`        | `boolean`                          | Determines whether the project appears in the featured projects section on the homepage. |
 | `links?`          | `{ label: string; url: string }[]` | Optional list of external links associated with the project.                             |
 
+##### Project tags structure
+
+Project tags should be ordered from broad skill categories to specific technologies and tools. This creates a
+consistent hierarchy, progressing from general areas of expertise to the technologies used in each project.
+
+For example:
+
+```markdown
+tags: ["Web Development", "UI/UX Design", "Figma", "Astro"]
+```
+
 **`links` item properties**
 
 | Property | Type     | Description                  |
